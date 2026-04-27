@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Krčma | Rodinný podnik s domácími specialitami</title>
+  <!-- Google Fonts: modern & elegant -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS (Animate on Scroll) library for smooth section reveals -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0c0b0a;
+      color: #f5efe7;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* ---------- MEGA COOL ANIMATION ON LOAD (background morph + floating particles) ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* animated gradient background that morphs continuously */
+    .animated-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, #2e241f, #140f0c, #0a0807);
+      z-index: -2;
+      animation: morphBackground 14s ease infinite alternate;
+    }
+
+    @keyframes morphBackground {
+      0% {
+        background: radial-gradient(circle at 20% 30%, #2e241f, #140f0c, #0a0807);
+      }
+      50% {
+        background: radial-gradient(circle at 80% 70%, #3c2a21, #1f1814, #0a0807);
+      }
+      100% {
+        background: radial-gradient(circle at 40% 60%, #2a1e18, #1a130f, #0a0807);
+      }
+    }
+
+    /* floating particles (spice / embers) */
+    .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: radial-gradient(circle, rgba(225,130,50,0.6), rgba(180,70,20,0));
+      border-radius: 50%;
+      filter: blur(1.5px);
+      animation: floatParticle 16s infinite linear;
+    }
+
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.7;
+      }
+      80% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-20vh) translateX(40px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* entrance text animation */
+    .hero-content {
+      max-width: 1000px;
+      padding: 2rem;
+      animation: fadeSlideUp 1.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(70px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #F5E7D3, #D9B48B);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #ddd2c4;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      font-weight: 600;
+      border-radius: 40px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #C87A3E;
+      color: #0c0b0a;
+      box-shadow: 0 8px 18px rgba(200,122,62,0.3);
+    }
+
+    .btn-primary:hover {
+      background: #E19556;
+      transform: translateY(-4px);
+      box-shadow: 0 15px 25px rgba(200,122,62,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #C87A3E;
+      color: #F5E7D3;
+    }
+
+    .btn-outline:hover {
+      background: rgba(200,122,62,0.2);
+      transform: translateY(-4px);
+    }
+
+    /* language switcher */
+    .lang-switch {
+      position: fixed;
+      top: 20px;
+      right: 25px;
+      z-index: 1100;
+      display: flex;
+      gap: 8px;
+      background: rgba(20, 15, 12, 0.7);
+      backdrop-filter: blur(12px);
+      padding: 8px 16px;
+      border-radius: 50px;
+      border: 1px solid rgba(217,180,139,0.3);
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #E6D5C0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .lang-btn.active {
+      background: #C87A3E;
+      color: #0c0b0a;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    /* sections */
+    section {
+      padding: 90px 5%;
+      position: relative;
+      border-bottom: 1px solid rgba(217,180,139,0.15);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin-bottom: 2.5rem;
+      text-align: center;
+      letter-spacing: -0.01em;
+    }
+
+    .section-title span {
+      color: #C87A3E;
+      border-bottom: 3px solid #C87A3E;
+      display: inline-block;
+      padding-bottom: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .advantage-card, .service-card, .menu-card {
+      background: rgba(30, 24, 20, 0.75);
+      backdrop-filter: blur(4px);
+      padding: 2rem;
+      border-radius: 32px;
+      transition: transform 0.25s ease, background 0.3s;
+      border: 1px solid rgba(217,180,139,0.2);
+    }
+
+    .advantage-card:hover, .service-card:hover, .menu-card:hover {
+      transform: translateY(-8px);
+      background: rgba(40, 32, 27, 0.9);
+      border-color: rgba(200,122,62,0.5);
+    }
+
+    .advantage-card i, .service-card i {
+      font-size: 2.5rem;
+      color: #C87A3E;
+      margin-bottom: 1.2rem;
+    }
+
+    .advantage-card h3, .service-card h3, .menu-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .menu-card {
+      text-align: center;
+    }
+
+    .menu-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #C87A3E;
+      margin: 0.8rem 0;
+    }
+
+    /* google maps responsive */
+    .map-container {
+      margin-top: 1rem;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+      border: 1px solid rgba(217,180,139,0.3);
+    }
+
+    iframe {
+      width: 100%;
+      height: 380px;
+      border: 0;
+      display: block;
+    }
+
+    footer {
+      background: #0a0807;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+      color: #A99582;
+    }
+
+    /* navbar basic responsiveness */
+    @media (max-width: 680px) {
+      .btn-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      .lang-switch {
+        top: 12px;
+        right: 12px;
+        padding: 4px 12px;
+      }
+      .lang-btn {
+        padding: 4px 8px;
+        font-size: 0.8rem;
+      }
+      section {
+        padding: 60px 5%;
+      }
+      iframe {
+        height: 280px;
+      }
+    }
+
+    /* hide elements by language class */
+    .lang-cs, .lang-en, .lang-de, .lang-ru {
+      display: none;
+    }
+
+    body.lang-active-cs .lang-cs,
+    body.lang-active-en .lang-en,
+    body.lang-active-de .lang-de,
+    body.lang-active-ru .lang-ru {
+      display: block;
+    }
+
+    /* inline adaptive hacks for repeated items */
+    .lang-cs, .lang-en, .lang-de, .lang-ru {
+      width: 100%;
+    }
+
+    .section-subtext {
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #beafa0;
+    }
+  </style>
+</head>
+<body class="lang-active-cs">
+
+  <!-- LANGUAGE SWITCHER -->
+  <div class="lang-switch">
+    <button class="lang-btn" data-lang="cs">Čeština</button>
+    <button class="lang-btn" data-lang="en">English</button>
+    <button class="lang-btn" data-lang="de">Deutsch</button>
+    <button class="lang-btn" data-lang="ru">Русский</button>
+  </div>
+
+  <!-- HERO with MEGA COOL ANIMATION (morphing particles + gradient) -->
+  <div class="hero">
+    <div class="animated-bg"></div>
+    <div class="particles" id="particlesContainer"></div>
+    <div class="hero-content">
+      <h1 data-i18n="hero_title">Krčma</h1>
+      <p data-i18n="hero_sub">Rodinný podnik s tradicí domácích uzenin & gril specialit</p>
+      <div class="btn-group">
+        <a href="#kontakt" class="btn btn-primary" data-i18n="hero_btn1">Rezervace stolu</a>
+        <a href="#menu" class="btn btn-outline" data-i18n="hero_btn2">Prohlédnout menu</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO sekce -->
+  <section id="intro" data-aos="fade-up">
+    <div class="container">
+      <div class="section-title"><span data-i18n="intro_title">Naše filozofie</span></div>
+      <div class="grid-2">
+        <div class="lang-cs">
+          <p style="font-size:1.2rem; line-height:1.5">Restaurace Krčma je rodinný podnik zaměřený na domácí uzeniny, šťavnaté burgery a poctivou českou kuchyni. Vytváříme útulné prostředí, kde se snoubí tradice s moderním přístupem. Vše vaříme s láskou z lokálních surovin. Přijďte ochutnat atmosféru pravého pohodlí.</p>
+        </div>
+        <div class="lang-en">
+          <p style="font-size:1.2rem; line-height:1.5">Krčma restaurant is a family business focused on homemade sausages, juicy burgers and honest Czech cuisine. We create a cozy atmosphere where tradition meets modern approach. All dishes are prepared with love using local ingredients. Come and taste true comfort.</p>
+        </div>
+        <div class="lang-de">
+          <p style="font-size:1.2rem; line-height:1.5">Das Restaurant Krčma ist ein Familienbetrieb mit hausgemachten Wurstwaren, saftigen Burgern und ehrlicher tschechischer Küche. Wir schaffen eine gemütliche Atmosphäre, in der Tradition auf moderne Ansätze trifft. Alles wird mit Liebe aus lokalen Zutaten zubereitet. Kommen Sie vorbei und genießen Sie echten Genuss.</p>
+        </div>
+        <div class="lang-ru">
+          <p style="font-size:1.2rem; line-height:1.5">Ресторан Krčma – это семейное предприятие, специализирующееся на домашних колбасах, сочных бургерах и честной чешской кухне. Мы создаём уютную атмосферу, где традиции сочетаются с современным подходом. Мы готовим с любовью из местных продуктов. Приходите ощутить настоящий уют.</p>
+        </div>
+        <div style="background:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format') center/cover; border-radius:24px; min-height:240px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VÝHODY / ADVANTAGES -->
+  <section id="vyhody" data-aos="fade-up">
+    <div class="container">
+      <div class="section-title"><span data-i18n="advantages_title">Proč zvolit Krčmu</span></div>
+      <div class="grid-2">
+        <div class="advantage-card"><i class="fas fa-drumstick-bite"></i><h3 data-i18n="adv1_title">Domácí uzeniny</h3><p class="lang-cs">Vlastní výroba klobás, šunek a specialit bez zbytečných éček.</p><p class="lang-en">Homemade sausages, hams and specialties without additives.</p><p class="lang-de">Hausgemachte Würste, Schinken und Spezialitäten ohne Zusatzstoffe.</p><p class="lang-ru">Домашние колбасы, ветчины и деликатесы без лишних добавок.</p></div>
+        <div class="advantage-card"><i class="fas fa-fire"></i><h3 data-i18n="adv2_title">Gril & burger specialista</h3><p class="lang-cs">Šťavnaté burgery z hovězího masa a grilované pochoutky.</p><p class="lang-en">Juicy beef burgers and grilled delicacies.</p><p class="lang-de">Saftige Rindfleisch-Burger und Grill-Spezialitäten.</p><p class="lang-ru">Сочные говяжьи бургеры и блюда на гриле.</p></div>
+        <div class="advantage-card"><i class="fas fa-beer"></i><h3 data-i18n="adv3_title">Plzeňský pramen</h3><p class="lang-cs">Čepované pivo Plzeň 12, perfektně načepované a péče o sud.</p><p class="lang-en">Pilsner Urquell tapped perfectly with best care.</p><p class="lang-de">Pilsner Urquell, perfekt gezapft und gepflegt.</p><p class="lang-ru">Разливное пиво Plzeň 12, идеальный уход за бочками.</p></div>
+        <div class="advantage-card"><i class="fas fa-heart"></i><h3 data-i18n="adv4_title">Rodinná atmosféra</h3><p class="lang-cs">Přátelský personál a útulné venkovské prostředí.</p><p class="lang-en">Friendly staff and cozy rustic environment.</p><p class="lang-de">Freundliches Personal und gemütliche rustikale Atmosphäre.</p><p class="lang-ru">Дружелюбный персонал и уютная деревенская обстановка.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLUŽBY / SERVICES -->
+  <section id="sluzby" data-aos="fade-up">
+    <div class="container">
+      <div class="section-title"><span data-i18n="services_title">Naše služby</span></div>
+      <div class="grid-2">
+        <div class="service-card"><i class="fas fa-calendar-alt"></i><h3 data-i18n="serv1">Rezervace stolů</h3><p class="lang-cs">Online i telefonické rezervace pro skupiny i páry.</p><p class="lang-en">Online & phone reservations for groups and couples.</p><p class="lang-de">Online- & Telefonreservierungen für Gruppen und Paare.</p><p class="lang-ru">Онлайн и телефонное бронирование для групп и пар.</p></div>
+        <div class="service-card"><i class="fas fa-truck"></i><h3 data-i18n="serv2">Firemní akce</h3><p class="lang-cs">Rádi uspořádáme oslavy, rauty nebo firemní večírky.</p><p class="lang-en">We organize celebrations, buffets and corporate parties.</p><p class="lang-de">Wir organisieren Feiern, Buffets und Firmenfeiern.</p><p class="lang-ru">Организуем праздники, фуршеты и корпоративы.</p></div>
+        <div class="service-card"><i class="fas fa-wine-glass-alt"></i><h3 data-i18n="serv3">Degustační menu</h3><p class="lang-cs">Speciální degustační sety s domácími uzeninami a vínem.</p><p class="lang-en">Special tasting sets with homemade sausages and wine.</p><p class="lang-de">Spezielle Degustationssets mit hausgemachten Würsten und Wein.</p><p class="lang-ru">Специальные дегустационные сеты с домашними колбасами и вином.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSORTIMENT / MENU (ukázka z jídelníčku) -->
+  <section id="menu" data-aos="fade-up">
+    <div class="container">
+      <div class="section-title"><span data-i18n="menu_title">Nabídka & speciality</span></div>
+      <div class="menu-grid">
+        <div class="menu-card"><i class="fas fa-hamburger" style="font-size:2.2rem; color:#C87A3E;"></i><h3 data-i18n="item1">Krčma Burger 180g</h3><div class="menu-price">245 Kč</div><p class="lang-cs">Hovězí burger s čedar slaninou, domácí BBQ omáčkou.</p><p class="lang-en">Beef burger with cheddar, bacon, homemade BBQ sauce.</p><p class="lang-de">Rindfleisch-Burger mit Cheddar, Speck, hausgemachter BBQ-Sauce.</p><p class="lang-ru">Говяжий бургер с чеддером, беконом, домашним соусом BBQ.</p></div>
+        <div class="menu-card"><i class="fas fa-utensils" style="font-size:2.2rem; color:#C87A3E;"></i><h3 data-i18n="item2">Domácí uzeniny talíř</h3><div class="menu-price">320 Kč</div><p class="lang-cs">Výběr klobás, jelita, tlačenka s křenem a chlebem.</p><p class="lang-en">Selection of sausages, blood sausage, head cheese with horseradish.</p><p class="lang-de">Auswahl an Würsten, Blutwurst, Presskopf mit Meerrettich.</p><p class="lang-ru">Ассорти из домашних колбас, кровянки, сыровяленого мяса с хреном.</p></div>
+        <div class="menu-card"><i class="fas fa-drumstick" style="font-size:2.2rem; color:#C87A3E;"></i><h3 data-i18n="item3">Grilovaný kuřecí steak</h3><div class="menu-price">195 Kč</div><p class="lang-cs">S pečenými bramborami a česnekovým dipem.</p><p class="lang-en">With baked potatoes and garlic dip.</p><p class="lang-de">Mit Ofenkartoffeln und Knoblauchdip.</p><p class="lang-ru">С печеным картофелем и чесночным соусом.</p></div>
+        <div class="menu-card"><i class="fas fa-wine-bottle" style="font-size:2.2rem; color:#C87A3E;"></i><h3 data-i18n="item4">Tradiční svíčková na smetaně</h3><div class="menu-price">265 Kč</div><p class="lang-cs">Hovězí svíčková s houskovým knedlíkem, brusinky.</p><p class="lang-en">Beef sirloin in cream sauce with bread dumplings, cranberries.</p><p class="lang-de">Lendenbraten in Sahnesoße mit Semmelknödeln, Preiselbeeren.</p><p class="lang-ru">Говяжья вырезка в сливочном соусе с хлебными кнедликами, клюквой.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOGLE MAPA + kontakt -->
+  <section id="kontakt" data-aos="fade-up">
+    <div class="container">
+      <div class="section-title"><span data-i18n="contact_title">Kde nás najdete</span></div>
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <i class="fas fa-map-marker-alt" style="color:#C87A3E; font-size:1.8rem;"></i>
+          <p style="font-size:1.2rem; margin:0.8rem 0"><strong>Krčma</strong><br>Hlavní 32/14, 362 63 Dalovice, Karlovarský kraj</p>
+          <i class="fas fa-phone-alt"></i> <span>+420 777 245 845</span><br>
+          <i class="fas fa-clock"></i>
+          <div class="lang-cs">Po: zavřeno | Út–Čt 17:00–22:00 | Pá–So 17:00–21:00 | Ne zavřeno</div>
+          <div class="lang-en">Mon: closed | Tue–Thu 5pm–10pm | Fri–Sat 5pm–9pm | Sun closed</div>
+          <div class="lang-de">Mo: geschlossen | Di–Do 17–22 Uhr | Fr–Sa 17–21 Uhr | So geschlossen</div>
+          <div class="lang-ru">Пн: закрыто | Вт–Чт 17:00–22:00 | Пт–Сб 17:00–21:00 | Вс закрыто</div>
+          <i class="fab fa-facebook"></i> <span>facebook.com/krcmadALOVICE</span>
+        </div>
+        <div class="map-container">
+          <!-- Google Maps Embed - přesná adresa dle odkazu uživatele (Krčma Dalovice) -->
+          <iframe src="https://maps.google.com/maps?q=Hlavn%C3%AD%2032%2F14%2C%20362%2063%20Dalovice%2C%20Czechia&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Krčma – Rodinný podnik | <span data-i18n="footer_text">Děkujeme za vaši návštěvu.</span></p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // spuštění AOS knihovny
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 80
+    });
+
+    // --- MEGA COOL PARTICLES ---
+    function generateParticles() {
+      const container = document.getElementById('particlesContainer');
+      if(!container) return;
+      const count = 70;
+      for(let i = 0; i < count; i++) {
+        let particle = document.createElement('div');
+        particle.classList.add('particle');
+        let size = Math.random() * 7 + 3;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = 9 + Math.random() * 12 + 's';
+        particle.style.opacity = 0.3 + Math.random() * 0.5;
+        container.appendChild(particle);
+      }
+    }
+    generateParticles();
+
+    // MULTILINGUAL SUPPORT (4 jazyky: cs, en, de, ru)
+    const translations = {
+      cs: {
+        hero_title: "Krčma",
+        hero_sub: "Rodinný podnik s tradicí domácích uzenin & gril specialit",
+        hero_btn1: "Rezervace stolu",
+        hero_btn2: "Prohlédnout menu",
+        intro_title: "Naše filozofie",
+        advantages_title: "Proč zvolit Krčmu",
+        adv1_title: "Domácí uzeniny",
+        adv2_title: "Gril & burger specialista",
+        adv3_title: "Plzeňský pramen",
+        adv4_title: "Rodinná atmosféra",
+        services_title: "Naše služby",
+        serv1: "Rezervace stolů",
+        serv2: "Firemní akce",
+        serv3: "Degustační menu",
+        menu_title: "Nabídka & speciality",
+        item1: "Krčma Burger 180g",
+        item2: "Domácí uzeniny talíř",
+        item3: "Grilovaný kuřecí steak",
+        item4: "Tradiční svíčková na smetaně",
+        contact_title: "Kde nás najdete",
+        footer_text: "Děkujeme za vaši návštěvu."
+      },
+      en: {
+        hero_title: "Krčma Tavern",
+        hero_sub: "Family business with homemade sausages & grill specialties",
+        hero_btn1: "Book a table",
+        hero_btn2: "View menu",
+        intro_title: "Our philosophy",
+        advantages_title: "Why choose Krčma",
+        adv1_title: "Homemade sausages",
+        adv2_title: "Grill & burger specialist",
+        adv3_title: "Pilsner Urquell",
+        adv4_title: "Family atmosphere",
+        services_title: "Our services",
+        serv1: "Table reservation",
+        serv2: "Corporate events",
+        serv3: "Tasting menu",
+        menu_title: "Menu & specialties",
+        item1: "Krčma Burger 180g",
+        item2: "Homemade sausage platter",
+        item3: "Grilled chicken steak",
+        item4: "Traditional beef sirloin in cream sauce",
+        contact_title: "Where to find us",
+        footer_text: "Thank you for your visit."
+      },
+      de: {
+        hero_title: "Krčma Gaststätte",
+        hero_sub: "Familienbetrieb mit hausgemachten Würsten & Grill-Spezialitäten",
+        hero_btn1: "Tisch reservieren",
+        hero_btn2: "Menü ansehen",
+        intro_title: "Unsere Philosophie",
+        advantages_title: "Warum Krčma",
+        adv1_title: "Hausgemachte Würste",
+        adv2_title: "Grill & Burger Spezialist",
+        adv3_title: "Pilsner Urquell",
+        adv4_title: "Familienatmosphäre",
+        services_title: "Unsere Dienstleistungen",
+        serv1: "Tischreservierung",
+        serv2: "Firmenfeiern",
+        serv3: "Degustationsmenü",
+        menu_title: "Speisekarte & Spezialitäten",
+        item1: "Krčma Burger 180g",
+        item2: "Hausgemachte Wurstplatte",
+        item3: "Gegrilltes Hähnchensteak",
+        item4: "Traditioneller Lendenbraten in Sahnesoße",
+        contact_title: "Wo Sie uns finden",
+        footer_text: "Danke für Ihren Besuch."
+      },
+      ru: {
+        hero_title: "Крчма",
+        hero_sub: "Семейное предприятие с домашними колбасами и блюдами на гриле",
+        hero_btn1: "Забронировать стол",
+        hero_btn2: "Посмотреть меню",
+        intro_title: "Наша философия",
+        advantages_title: "Почему выбирают Krčma",
+        adv1_title: "Домашние колбасы",
+        adv2_title: "Гриль & бургеры",
+        adv3_title: "Пилзнер Урквелл",
+        adv4_title: "Семейная атмосфера",
+        services_title: "Наши услуги",
+        serv1: "Бронирование столов",
+        serv2: "Корпоративы",
+        serv3: "Дегустационное меню",
+        menu_title: "Меню и специальные блюда",
+        item1: "Krčma бургер 180г",
+        item2: "Тарелка домашних колбас",
+        item3: "Куриный стейк на гриле",
+        item4: "Говяжья вырезка в сливочном соусе",
+        contact_title: "Где нас найти",
+        footer_text: "Спасибо за ваш визит."
+      }
+    };
+
+    function setLanguage(lang) {
+      document.body.className = document.body.className.replace(/lang-active-\S+/g, '');
+      document.body.classList.add(`lang-active-${lang}`);
+      const elements = document.querySelectorAll('[data-i18n]');
+      elements.forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if(translations[lang] && translations[lang][key]) {
+          if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+            el.placeholder = translations[lang][key];
+          } else {
+            el.innerText = translations[lang][key];
+          }
+        }
+      });
+      localStorage.setItem('krčma_lang', lang);
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if(btn.getAttribute('data-lang') === lang) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const lang = btn.getAttribute('data-lang');
+        setLanguage(lang);
+      });
+    });
+
+    const savedLang = localStorage.getItem('krčma_lang');
+    if(savedLang && translations[savedLang]) setLanguage(savedLang);
+    else setLanguage('cs');
+
+    // --- dodatečné: reselect active class after potential dynamic
+    window.addEventListener('DOMContentLoaded', () => {
+        const curLang = localStorage.getItem('krčma_lang') || 'cs';
+        setLanguage(curLang);
+    });
+  </script>
+</body>
+</html>
